@@ -7,9 +7,9 @@ import {
   Globe2, 
   Send, 
   Check, 
-  Github, 
   Linkedin, 
-  Twitter, 
+  Instagram, 
+  Facebook, 
   MessageCircle,
   Building2
 } from 'lucide-react';
@@ -125,14 +125,32 @@ export const Footer: React.FC<FooterProps> = ({ onOpenInquiry, onNotify }) => {
             </p>
 
             <div className="flex items-center gap-3 pt-2">
-              <a href="#" className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700/80 hover:border-red-500 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
+              <a
+                href="https://www.linkedin.com/in/xt-vertex-784a8b3a7"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="XT Vertex on LinkedIn"
+                className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700/80 hover:border-red-500 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+              >
                 <Linkedin className="w-4 h-4" />
               </a>
-              <a href="#" className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700/80 hover:border-red-500 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
-                <Twitter className="w-4 h-4" />
+              <a
+                href="https://www.instagram.com/xtvertex/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="XT Vertex on Instagram"
+                className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700/80 hover:border-red-500 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+              >
+                <Instagram className="w-4 h-4" />
               </a>
-              <a href="#" className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700/80 hover:border-red-500 text-slate-400 hover:text-white flex items-center justify-center transition-colors">
-                <Github className="w-4 h-4" />
+              <a
+                href="https://www.facebook.com/XTvertex"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="XT Vertex on Facebook"
+                className="w-8 h-8 rounded-lg bg-slate-800 border border-slate-700/80 hover:border-red-500 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+              >
+                <Facebook className="w-4 h-4" />
               </a>
             </div>
 

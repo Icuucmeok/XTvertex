@@ -3,10 +3,33 @@ import { HIRE_ROLES, COMPANY_CONTACT } from '../data/websiteData';
 import { HireRole } from '../types';
 import { 
   Code2, 
+  Smartphone,
+  BrainCircuit,
+  Server,
+  LayoutTemplate,
+  ShoppingBag,
+  Wrench,
   TrendingUp, 
+  Target,
+  BarChart3,
+  Clapperboard,
+  PenTool,
+  Megaphone,
   Search, 
+  SearchCode,
+  Globe,
+  MapPin,
+  Link2,
+  FileSearch,
+  Activity,
   Share2, 
+  Video,
+  Briefcase,
+  Users,
+  CalendarCheck,
   Palette, 
+  MousePointerClick,
+  Brush,
   CheckCircle2, 
   Clock, 
   ShieldCheck, 
@@ -16,8 +39,7 @@ import {
   Filter,
   Layers,
   Sparkles,
-  SlidersHorizontal,
-  Star
+  SlidersHorizontal
 } from 'lucide-react';
 
 interface HireUsSectionProps {
@@ -46,31 +68,99 @@ export const HireUsSection: React.FC<HireUsSectionProps> = ({ onOpenInquiry }) =
       // Search query filter
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
-        const matchesName = role.name?.toLowerCase().includes(q);
         const matchesTitle = role.title.toLowerCase().includes(q);
         const matchesSkills = role.skills.some((s) => s.toLowerCase().includes(q));
         const matchesTools = role.tools.some((t) => t.toLowerCase().includes(q));
         const matchesCategory = role.category.toLowerCase().includes(q);
-        return matchesName || matchesTitle || matchesSkills || matchesTools || matchesCategory;
+        return matchesTitle || matchesSkills || matchesTools || matchesCategory;
       }
       return true;
     });
   }, [selectedCategory, maxBudget, searchQuery]);
 
-  const getCategoryIcon = (category: string) => {
+  const getCategoryIcon = (category: string, iconClass = 'w-4 h-4 text-red-600') => {
     switch (category) {
       case 'Developers':
-        return <Code2 className="w-4 h-4 text-red-600" />;
+        return <Code2 className={iconClass} />;
       case 'Ads & Marketing':
-        return <TrendingUp className="w-4 h-4 text-red-600" />;
+        return <TrendingUp className={iconClass} />;
       case 'SEO':
-        return <Search className="w-4 h-4 text-red-600" />;
+        return <Search className={iconClass} />;
       case 'SMM':
-        return <Share2 className="w-4 h-4 text-red-600" />;
+        return <Share2 className={iconClass} />;
       case 'UI/UX & Creative':
-        return <Palette className="w-4 h-4 text-red-600" />;
+        return <Palette className={iconClass} />;
       default:
-        return <Layers className="w-4 h-4 text-red-600" />;
+        return <Layers className={iconClass} />;
+    }
+  };
+
+  const getRoleIcon = (role: HireRole, iconClass = 'w-5 h-5 text-red-600 group-hover:text-white transition-colors') => {
+    switch (role.id) {
+      // Developers
+      case 'hire-fullstack-dev':
+        return <Code2 className={iconClass} />;
+      case 'hire-mobile-dev':
+        return <Smartphone className={iconClass} />;
+      case 'hire-ai-python-dev':
+        return <BrainCircuit className={iconClass} />;
+      case 'hire-backend-cloud-dev':
+        return <Server className={iconClass} />;
+      case 'hire-frontend-dev':
+        return <LayoutTemplate className={iconClass} />;
+      case 'hire-wordpress-shopify-dev':
+        return <ShoppingBag className={iconClass} />;
+      case 'hire-junior-support-dev':
+        return <Wrench className={iconClass} />;
+
+      // Ads & Marketing
+      case 'hire-lead-media-buyer':
+        return <Target className={iconClass} />;
+      case 'hire-omnichannel-ppc-lead':
+        return <BarChart3 className={iconClass} />;
+      case 'hire-tiktok-creative-buyer':
+        return <Clapperboard className={iconClass} />;
+      case 'hire-ad-copywriter-strategist':
+        return <PenTool className={iconClass} />;
+      case 'hire-starter-ads-manager':
+        return <Megaphone className={iconClass} />;
+
+      // SEO
+      case 'hire-technical-seo-architect':
+        return <SearchCode className={iconClass} />;
+      case 'hire-enterprise-seo-manager':
+        return <Globe className={iconClass} />;
+      case 'hire-local-ecommerce-seo':
+        return <MapPin className={iconClass} />;
+      case 'hire-backlink-outreach-specialist':
+        return <Link2 className={iconClass} />;
+      case 'hire-onpage-content-optimizer':
+        return <FileSearch className={iconClass} />;
+      case 'hire-starter-seo-audit':
+        return <Activity className={iconClass} />;
+
+      // SMM
+      case 'hire-smm-brand-manager':
+        return <Share2 className={iconClass} />;
+      case 'hire-reels-shorts-viral-creator':
+        return <Video className={iconClass} />;
+      case 'hire-linkedin-b2b-manager':
+        return <Briefcase className={iconClass} />;
+      case 'hire-full-squad-smm':
+        return <Users className={iconClass} />;
+      case 'hire-starter-smm-maintainer':
+        return <CalendarCheck className={iconClass} />;
+
+      // UI/UX & Creative
+      case 'hire-senior-uiux-designer':
+        return <Palette className={iconClass} />;
+      case 'hire-cro-landing-page-designer':
+        return <MousePointerClick className={iconClass} />;
+      case 'hire-graphic-marketing-designer':
+        return <Brush className={iconClass} />;
+
+      default:
+        return getCategoryIcon(role.category, iconClass);
     }
   };
 
@@ -212,7 +302,7 @@ export const HireUsSection: React.FC<HireUsSectionProps> = ({ onOpenInquiry }) =
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search staff, skill, or tool (e.g. React, SEO, Meta, TikTok, Python)..."
+                placeholder="Search role, skill, or tool (e.g. React, SEO, Meta, TikTok, Python)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-9 pr-3.5 py-2 text-xs bg-white border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-600"
@@ -295,9 +385,9 @@ export const HireUsSection: React.FC<HireUsSectionProps> = ({ onOpenInquiry }) =
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredRoles.map((role) => {
-              const whatsappHireUrl = `https://wa.me/923425556466?text=Hello%20XT%20Team%2C%20I%20would%20like%20to%20hire%20${encodeURIComponent(
-                role.name
-              )}%20(${encodeURIComponent(role.title)})%20for%20$${role.monthlyRate}%2Fmo%20or%20$${role.hourlyRate}%2Fhr.`;
+              const whatsappHireUrl = `https://wa.me/923425556466?text=Hello%20XT%20Team%2C%20I%20would%20like%20to%20hire%20a%20${encodeURIComponent(
+                role.title
+              )}%20for%20$${role.monthlyRate}%2Fmo%20or%20$${role.hourlyRate}%2Fhr.`;
 
               return (
                 <div
@@ -321,45 +411,35 @@ export const HireUsSection: React.FC<HireUsSectionProps> = ({ onOpenInquiry }) =
                   {/* Card Content Top */}
                   <div className="p-6 space-y-4">
                     
-                    {/* Staff Profile Header: Photo, Name, Level, Category */}
-                    <div className="flex items-center gap-3.5">
-                      <div className="relative shrink-0">
-                        <img
-                          src={role.avatar}
-                          alt={role.name}
-                          className="w-13 h-13 rounded-full object-cover border-2 border-slate-200 group-hover:border-red-500 transition-colors shadow-xs"
-                          referrerPolicy="no-referrer"
-                        />
-                        <span className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white" title="Verified Available" />
-                      </div>
+                    {/* Role Header: Category Icon Badge, Bold Role Title, Level & Experience */}
+                    <div className="space-y-2.5">
+                      <div className={`flex items-start gap-3.5 ${role.badge ? 'pr-20' : ''}`}>
+                        <div className="w-11 h-11 rounded-xl bg-red-50 border border-red-200/80 group-hover:bg-red-600 group-hover:border-red-600 flex items-center justify-center shrink-0 transition-colors shadow-xs">
+                          {getRoleIcon(role, 'w-5 h-5 text-red-600 group-hover:text-white transition-colors')}
+                        </div>
 
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-center gap-1.5">
-                          <h3 className="text-base font-bold text-slate-900 truncate group-hover:text-red-600 transition-colors">
-                            {role.name}
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                            {role.category}
+                          </div>
+                          <h3 className="text-base font-black text-slate-900 leading-snug group-hover:text-red-600 transition-colors mt-0.5">
+                            {role.title}
                           </h3>
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
-                            Verified
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-0.5">
-                          <span className="font-semibold text-slate-700">{role.level}</span>
-                          <span>•</span>
-                          <span>{role.experienceYears}</span>
                         </div>
                       </div>
-                    </div>
 
-                    {/* Role Title & Tagline */}
-                    <div>
-                      <div className="flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 mb-1">
-                        {getCategoryIcon(role.category)}
-                        <span>{role.category}</span>
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                        <span className="font-semibold text-slate-700 bg-slate-100 border border-slate-200/80 px-2 py-0.5 rounded-md">
+                          {role.level}
+                        </span>
+                        <span>•</span>
+                        <span className="font-medium text-slate-600">{role.experienceYears}</span>
+                        <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded">
+                          Verified
+                        </span>
                       </div>
-                      <h4 className="text-sm font-black text-slate-900 leading-snug">
-                        {role.title}
-                      </h4>
-                      <p className="text-xs font-semibold text-red-600 mt-0.5">
+
+                      <p className="text-xs font-semibold text-red-600">
                         {role.tagline}
                       </p>
                     </div>
@@ -435,10 +515,10 @@ export const HireUsSection: React.FC<HireUsSectionProps> = ({ onOpenInquiry }) =
                   {/* Card Actions Bottom */}
                   <div className="p-4 bg-slate-50 border-t border-slate-200 space-y-2">
                     <button
-                      onClick={() => onOpenInquiry(`Hire Inquiry: ${role.name} - ${role.title} ($${role.monthlyRate}/mo | $${role.hourlyRate}/hr)`)}
+                      onClick={() => onOpenInquiry(`Hire Inquiry: ${role.title} ($${role.monthlyRate}/mo | $${role.hourlyRate}/hr)`)}
                       className="w-full py-2.5 px-4 text-xs font-bold uppercase tracking-wider text-white bg-red-600 hover:bg-red-700 rounded-xl shadow-md shadow-red-600/20 transition-all flex items-center justify-center gap-2"
                     >
-                      <span>Hire {role.name.split(' ')[0]} Now</span>
+                      <span>Hire This Specialist</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
 

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="112" fill="#FFFFFF" />
+  <rect x="10" y="10" width="492" height="492" rx="102" stroke="#E2E8F0" stroke-width="20" />
+  <g transform="translate(9.44 156.64) scale(0.92)">
+    <!-- Top-Left Charcoal Stroke of the X -->
+    <path d="M 32 18 L 106 18 L 150 62 L 116 96 L 72 52 L 32 18 Z" fill="#2D2E32" />
+    <!-- Bottom-Right Charcoal Stroke of the X -->
+    <path d="M 166 118 L 202 154 L 282 198 L 214 198 L 166 118 Z" fill="#2D2E32" />
+    <!-- Continuous Aerodynamic Red XT Structure -->
+    <path d="M 32 198 L 98 198 L 220 76 Q 240 18 270 18 L 504 18 L 468 62 L 410 62 L 410 198 L 354 198 L 354 62 L 224 62 L 32 198 Z" fill="#E51824" />
+  </g>
+</svg>
